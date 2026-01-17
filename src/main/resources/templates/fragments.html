@@ -1,0 +1,29 @@
+<div th:fragment="message" id="message">
+    <p th:text="${message}">Text</p>
+</div>
+
+
+<div id="search-results" th:fragment="search-results">
+    <ul th:each="result: ${results}">
+        <li th:text="${result.id}${result.payload}"></li>
+    </ul>
+
+
+    <table>
+    <thead>
+        <tr>
+            <th> Title </th>
+            <th> Author </th>
+        </tr>
+    </thead>
+    <tbody>
+	<tr th:if="${books.empty}">
+            <td colspan="2"> No Books Available </td>
+        </tr>
+        <tr th:each="book : ${books}">
+            <td><span th:text="${book.title}"> Title </span></td>
+            <td><span th:text="${book.author}"> Author </span></td>
+        </tr>
+    </tbody>
+</table>
+</div>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>HTMX Demo</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+
+<h1>Spring Boot + HTMX</h1>
+
+<div id="message" th:replace="~{fragments :: message}"></div>
+
+<div id="search-results" th:replace="~{fragments :: search-results}"></div>
+
+<button
+    hx-post="/update"
+    hx-target="#message"
+    hx-swap="outerHTML">
+    Aktualisieren
+</button>
+
+<button
+    hx-get="/getList"
+    hx-target="#search-results"
+    hx-swap="outerHTML">
+    suchen
+</button>
+
+</body>
+</html>

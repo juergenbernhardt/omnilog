@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - includeAll:
+      path: schema/
+      relativeToChangelogFile: true
+
+  - include:
+      file: data/002-insert-data.sql
+      relativeToChangelogFile: true
+      context: dev
