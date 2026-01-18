@@ -9,10 +9,17 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class PageController {
+
     @GetMapping("/")
-    public String index(Model model) {
-        model.addAttribute("message", "Hallo HTMX");
-        return "index";
+    public String getIndex(Model model) {
+        return getTopicPage(model);
+    }
+
+    @GetMapping("/topic")
+    public String getTopicPage(Model model) {
+        model.addAttribute("title", "Topics");
+        model.addAttribute("content", "topic");
+        return "layout";
     }
 
     @PostMapping("/update")

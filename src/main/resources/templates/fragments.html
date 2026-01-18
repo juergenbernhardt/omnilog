@@ -3,13 +3,33 @@
 </div>
 
 
-<div id="search-results" th:fragment="search-results">
+<div id="search-results" th:fragment="search-results-old">
     <ul th:each="result: ${results}">
         <li th:text="${result.id}${result.payload}"></li>
     </ul>
+</div>
 
-
+<div id="search-results" th:fragment="search-results">
     <table>
+        <thead>
+            <tr>
+                <th> Title </th>
+                <th> Author </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(results)}">
+                <td colspan="2"> No topics Available </td>
+            </tr>
+            <tr th:each="result : ${results}">
+                <td><span th:text="${result.id}"> id </span></td>
+                <td><span th:text="${result.name}"> name </span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- <table>
     <thead>
         <tr>
             <th> Title </th>
@@ -25,5 +45,4 @@
             <td><span th:text="${book.author}"> Author </span></td>
         </tr>
     </tbody>
-</table>
-</div>
+</table> -->

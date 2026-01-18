@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title} ?: 'OmniLog Hub'">OmniLog Hub</title>
+
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+
+<body>
+
+    <header class="app-header">
+        <nav class="nav">
+            <span class="logo">OmniLog Hub</span>
+
+            <a hx-get="/topic" hx-target="#content" hx-push-url="true">Topic</a>
+
+            <!-- <a hx-get="/logs" hx-target="#content" hx-push-url="true">Logs</a> -->
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <section id="content" class="content">
+            <!-- Content kommt hier rein -->
+            <div th:replace="~{${content}}"></div>
+        </section>
+    </main>
+
+</body>
+
+</html>
